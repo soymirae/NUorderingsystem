@@ -1,5 +1,6 @@
 package com.gojo.nuorderingsystem;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -22,13 +23,24 @@ public class MainActivity extends AppCompatActivity {
         loginButton = findViewById(R.id.loginButton);
 
         loginButton.setOnClickListener(v -> {
+
             String username = usernameInput.getText().toString().trim();
             String password = passwordInput.getText().toString().trim();
 
             if (username.isEmpty() || password.isEmpty()) {
+
                 Toast.makeText(this, "Please enter your username and password.", Toast.LENGTH_SHORT).show();
+
             } else {
-                Toast.makeText(this, "Login button clicked!", Toast.LENGTH_SHORT).show();
+
+                Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show();
+
+                Intent intent = new Intent(MainActivity.this, Dashboard.class
+                );
+
+                intent.putExtra("customer_name", username);
+
+                startActivity(intent);
             }
         });
     }
